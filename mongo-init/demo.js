@@ -30,6 +30,7 @@ const fixtures = [
 rusdata.categoriaProducto.insertMany(categories);
 rusdata.atributoProducto.insertOne(brandAttribute);
 rusdata.itemAtributoProducto.insertMany(brands);
+rusdata.configuracionTienda.insertOne({ nombre: "tasa-cambio", valores: { tasa: 3.50 } });
 rusdata.producto.insertMany(fixtures.map((fixture, index) => {
   const [nombre, slug, sku, image, category, brand, precio_regular, precio_oferta, descripcion] = fixture;
   const timestamp = new Date(Date.now() - index * 1000);

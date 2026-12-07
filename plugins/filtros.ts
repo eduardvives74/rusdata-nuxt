@@ -1,7 +1,7 @@
 export default defineNuxtPlugin({
   name: "filtros",
   setup() {
-    const tasaCambio = useState('TasaCambio', () => 3.926);
+    const tasaCambio = useState<number | null>('TasaCambio', () => null);
     return {
       provide: {
         toDDMMYYYY: (date: string) => {
@@ -19,8 +19,7 @@ export default defineNuxtPlugin({
         USD: (precio: number) =>
           `USD ${precio !== null ? precio.toLocaleString() : 0}`,
         PEN: (precio: number) => {
-          const tasaCambio = useState('TasaCambio', () => 3.926);
-          const precioConvertido = precio !== null ? (precio * tasaCambio.value) : 0;
+          const precioConvertido = precio !== null ? precio * (tasaCambio.value ?? 3.926) : 0;
           return `S/ ${precioConvertido.toFixed(2).toLocaleString()}`;
         },
         hello: (msg: string) => `Hello ${msg}`,

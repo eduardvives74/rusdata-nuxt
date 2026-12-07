@@ -8,12 +8,18 @@
       <div class="rus-header__search">
         <WebHeaderBusqueda />
       </div>
-      <div class="rus-header__tools">
-        <NuxtLink to="/lista-deseos" class="btn btn-alt rus-header__icon" aria-label="Lista de deseos">
-          <i class="fa-regular fa-heart" aria-hidden="true"></i>
-        </NuxtLink>
-        <WebHeaderCarritoSidebar v-if="!modoCatalogo" />
-        <WebHeaderUsuarioSidebar />
+      <div class="rus-header__actions">
+        <p v-if="tasaCambio !== null" class="rus-header__exchange">
+          <strong>US$ 1 = S/ {{ exchangeFormat.format(tasaCambio) }}</strong>
+          <span>Ventas al contado</span>
+        </p>
+        <div class="rus-header__tools">
+          <NuxtLink to="/lista-deseos" class="btn btn-alt rus-header__icon" aria-label="Lista de deseos">
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+          </NuxtLink>
+          <WebHeaderCarritoSidebar v-if="!modoCatalogo" />
+          <WebHeaderUsuarioSidebar />
+        </div>
       </div>
     </div>
   </header>
@@ -21,6 +27,11 @@
 
 <script lang="ts" setup>
 const modoCatalogo = useState('modoCatalogo');
+const tasaCambio = useState<number | null>('TasaCambio', () => null);
+const exchangeFormat = new Intl.NumberFormat('es', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 5,
+});
 </script>
 
 <style scoped lang="scss">
@@ -35,7 +46,7 @@ const modoCatalogo = useState('modoCatalogo');
   display: grid;
   grid-template-columns: clamp(125px, 10.5vw, 164px) max-content minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(14px, 3.6vw, 58px);
+  gap: clamp(14px, 2.3vw, 40px);
   min-height: 64px;
   padding: 8px clamp(16px, 2.2vw, 36px);
 }
@@ -52,6 +63,23 @@ const modoCatalogo = useState('modoCatalogo');
   height: auto;
   filter: grayscale(1) invert(1) brightness(2.65);
 }
+.rus-header__actions { display: flex; align-items: center; gap: clamp(9px, 1.2vw, 19px); }
+.rus-header__exchange {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 7px;
+  padding: 3px 7px;
+  border: 1px solid #94c6e4;
+  border-radius: 4px;
+  background: #eaf5ff;
+  color: var(--rus-navy);
+  font-size: .73rem;
+  line-height: 1.25;
+}
+.rus-header__exchange strong, .rus-header__exchange span { white-space: nowrap; }
+.rus-header__exchange span::before { margin-right: 7px; content: '·'; }
 .rus-header__tools { display: flex; align-items: center; justify-content: end; gap: 4px; }
 .rus-header__tools > :deep(.btn-alt) {
   display: grid;
@@ -102,6 +130,9 @@ const modoCatalogo = useState('modoCatalogo');
 @media (max-width: 930px) {
   .rus-header__main { grid-template-columns: 128px minmax(78px, max-content) minmax(0, 1fr) auto; gap: 12px; }
   .rus-header__location { max-width: 120px; }
+  .rus-header__actions { display: contents; }
+  .rus-header__tools { grid-column: 4; grid-row: 1; }
+  .rus-header__exchange { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
 }
 @media (max-width: 600px) {
   .rus-header__main {
@@ -113,6 +144,7 @@ const modoCatalogo = useState('modoCatalogo');
   .rus-header__location { grid-column: 1; grid-row: 2; }
   .rus-header__search { grid-column: 2 / -1; grid-row: 2; }
   .rus-header__tools { grid-column: 3; grid-row: 1; }
+  .rus-header__exchange { grid-row: 3; }
   .rus-header__search :deep(input) { padding-right: 42px; }
   .rus-header__search :deep(.input button span) { display: none; }
 }
