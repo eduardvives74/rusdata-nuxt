@@ -7,10 +7,10 @@
           <h1>Tecnología para<br class="rus-break" /> hacer más.</h1>
           <p>Equipos, suministros y soluciones TI para que tu empresa siga avanzando.</p>
           <div class="rus-hero__actions">
-            <NuxtLink to="/tienda" class="rus-action rus-action--light">
+            <NuxtLink to="/tienda" class="rus-action rus-action--blue">
               Explorar catálogo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </NuxtLink>
-            <NuxtLink to="/ventas-corporativas" class="rus-action rus-action--ghost">Ventas corporativas</NuxtLink>
+            <NuxtLink to="/ventas-corporativas" class="rus-action rus-action--pale">Ventas corporativas</NuxtLink>
           </div>
         </div>
         <div class="rus-hero__visual" aria-hidden="true">

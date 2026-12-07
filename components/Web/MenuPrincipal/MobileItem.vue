@@ -5,20 +5,21 @@
         v-if="!item.childrens?.length"
         :to="item.url" 
         class="mobile-link"
-        @click.native="handleLinkClick"
+        @click="handleLinkClick"
       >
         {{ item.label }}
       </NuxtLink>
       <div v-else class="mobile-label">
-        <NuxtLink :to="item.url"  class="label-text" @click.native="handleLinkClick">{{ item.label }}</NuxtLink>
-        <i 
-          :class="[
-            'fas fa-chevron-down',
-            'mobile-arrow',
-            { 'rotate': isSubmenuOpen }
-          ]"
+        <NuxtLink :to="item.url"  class="label-text" @click="handleLinkClick">{{ item.label }}</NuxtLink>
+        <button
+          type="button"
+          class="mobile-arrow"
+          :aria-label="'Subcategorías de ' + item.label"
+          :aria-expanded="isSubmenuOpen"
           @click="toggleSubmenu"
-        ></i>
+        >
+          <i class="fas fa-chevron-down" :class="{ rotate: isSubmenuOpen }" aria-hidden="true"></i>
+        </button>
       </div>
     </div>
 
@@ -78,7 +79,7 @@ const handleLinkClick = () => {
       text-decoration: none;
       color: #333;
       font-size: 14px;
-      text-transform: uppercase;
+
       .label-text {
         color: inherit;
         text-decoration: none;
@@ -86,11 +87,11 @@ const handleLinkClick = () => {
     }
 
     .mobile-arrow {
-      padding: 10px;
+      min-width: 36px; padding: 6px; border: 0; background: white; color: var(--rus-navy); box-shadow: none;
       cursor: pointer;
       transition: transform 0.3s ease;
 
-      &.rotate {
+      .rotate {
         transform: rotate(180deg);
       }
     }

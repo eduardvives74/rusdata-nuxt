@@ -1,8 +1,13 @@
 <template>
   <div class="rus-site" :class="{ 'con-bottom-nav': esApp }">
     <WebHeader />
-    <slot />
-    <WebFooter />
+    <div class="rus-site__shell">
+      <WebMenuPrincipal />
+      <div class="rus-site__content">
+        <slot />
+        <WebFooter />
+      </div>
+    </div>
     <WebBottomNav />
   </div>
 </template>
@@ -11,10 +16,14 @@
 const esApp = useRuntimeConfig().public.isApp;
 </script>
 
-<style lang="scss" scoped>
-.con-bottom-nav {
-  // Reserva el alto de la barra fija para que el footer y el último producto
-  // no queden tapados.
-  padding-bottom: calc(56px + env(safe-area-inset-bottom));
+<style scoped>
+.rus-site__shell {
+  display: grid;
+  grid-template-columns: 57px minmax(0, 1fr);
+}
+.rus-site__content { min-width: 0; }
+.con-bottom-nav { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+@media (max-width: 760px) {
+  .rus-site__shell { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
