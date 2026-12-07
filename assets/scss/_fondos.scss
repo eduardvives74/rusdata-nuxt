@@ -1,0 +1,9 @@
+@use 'variables' as *;
+
+.bg-primary {
+  background-color: $primary;
+}
+
+.bg-soft-gray {
+  background-color: #eeeeee;
+}

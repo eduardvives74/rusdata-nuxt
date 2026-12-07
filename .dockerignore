@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+node_modules
+.nuxt
+.output
+.data
+dist
+dump
+public/uploads
+*.log
+android
+test
+.github
+package-lock.json

@@ -1,0 +1,298 @@
+@use 'variables' as *;
+@use 'reset';
+@use 'animaciones';
+@use 'borders';
+@use 'grid';
+@use 'margins';
+@use 'paddings';
+@use 'buttons';
+@use 'forms';
+@use 'fondos';
+@use 'fuentes';
+@use 'rusdata';
+
+.w-100 {
+  width: 100%;
+}
+
+.img-fluid {
+  max-width: 100%;
+}
+
+.error-message {
+  width: 100%;
+  margin-top: 25px;
+  padding: 0.5rem 1.5rem;
+  border: 2px solid red;
+  border-radius: 8px;
+  background-color: rgba($color: red, $alpha: 0.20)
+}
+
+.success-message {
+  width: 100%;
+  margin-top: 25px;
+  padding: 0.5rem 1.5rem;
+  border: 2px solid green;
+  border-radius: 8px;
+  background-color: rgba($color: green, $alpha: 0.20)
+}
+
+.panel-box {
+  padding: 1rem;
+  border-radius: 12px;
+  background-color: white;
+  box-shadow: 0 0 20px rgba($color: $primary, $alpha: 0.25);
+}
+
+.list-box-container {
+  padding: 1rem 0;
+  border: 1px solid #d8d6de;
+  border-radius: 8px;
+  max-height: 200px;
+  overflow-y: scroll;
+  line-height: 1rem;
+  .checkbox {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+    }
+    label {
+      line-height: 1.5rem;
+    }
+  }
+  ul {
+    padding-left: 1.5rem;
+    list-style: none;
+  }
+  .sub-list-container {
+    ul {
+      padding-left: 3rem;
+    }
+  }
+}
+
+.sub-list-container {
+  margin: 0.5rem 0;
+}
+
+.content {
+  h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 1em;
+  }
+  p {
+    margin-bottom: 1rem
+  }
+  ul, ol {
+    padding-left: 1rem;
+    li {
+      margin-bottom: 1rem;
+    }
+  }
+}
+
+.text-center {
+  text-align: center !important;
+}
+
+.bg-principal {
+  background-color: $primary !important;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.img-gradient {
+  mask-image: linear-gradient(black 80%, transparent);
+}
+
+
+.scroll-box {
+  position: sticky;
+  top: 25px;
+}
+
+.select-img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+}
+
+.modal {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: rgba($color: #000000, $alpha: 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // Por encima del NavBar/sidebar del panel (z-index 1001)
+  z-index: 1100;
+  .modal-container {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba($color: #000000, $alpha: 0.30);
+    max-width: 96%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    .header, .body, .footer {
+      padding: 15px;
+    }
+    .body {
+      overflow-y: auto;
+    }
+    .header {
+      position: relative;
+      .close {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        padding: 5px;
+        border:0;
+        background: transparent;
+        color: #000000;
+        font-size: 20px;
+        &:hover {
+          box-shadow: inherit;
+          transform: scale(1.2);
+        }
+      }
+    }
+    @media screen and (min-width: 1024px) {
+      min-width: 900px;
+    }
+  }
+}
+
+// Sweet Alert as a Toast
+.colored-toast.swal2-icon-success {
+  background-color: #a5dc86 !important;
+}
+
+.colored-toast.swal2-icon-error {
+  background-color: #f27474 !important;
+}
+
+.colored-toast.swal2-icon-warning {
+  background-color: #f8bb86 !important;
+}
+
+.colored-toast.swal2-icon-info {
+  background-color: #3fc3ee !important;
+}
+
+.colored-toast.swal2-icon-question {
+  background-color: #87adbd !important;
+}
+
+.colored-toast .swal2-title {
+  color: white;
+}
+
+.colored-toast .swal2-close {
+  color: white;
+}
+
+.colored-toast .swal2-html-container {
+  color: white;
+}
+
+.position-sticky {
+  position: sticky;
+}
+
+.top-40 {
+  top: 40px;
+}
+
+.ventas-corporativas {
+  border-left: 0;
+  background-color: green;
+  transition: all 0.25s;
+  &:hover {
+    color: $white;
+    background-color: #003b00;
+  }
+}
+
+.vs__dropdown-toggle {
+  padding: 0 !important;
+}
+.vs__selected,
+.vs__search,
+.vs__search:focus {
+  margin: 0 !important;
+}
+
+/* Panel responsive.
+   Las páginas del panel usan `col-N` de escritorio sin variantes `col-sm/md`.
+   ponytail: colapsar aquí en un solo sitio en vez de tocar 31 archivos.
+   Si una página necesita otro comportamiento, declara `col-sm-*` (gana por orden). */
+@media screen and (max-width: 991px) {
+  .panel-page {
+    @for $i from 1 through 5 {
+      .col-#{$i} { width: 50%; }
+    }
+    @for $i from 6 through 12 {
+      .col-#{$i} { width: 100%; }
+    }
+    // Filtros y grupos de inputs en línea pasan a ancho completo.
+    .input-doble input { width: 100%; }
+    .input-doble { flex-wrap: wrap; }
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .panel-page {
+    @for $i from 1 through 12 {
+      .col-#{$i} { width: 100%; }
+    }
+    .row { padding: 0; }
+    .panel-box { padding: 0.75rem; }
+  }
+}
+
+/* Tablas del panel en tablet/móvil: se desbordan del ancho de pantalla.
+   `display: block` sobre el <table> lo convierte en contenedor de scroll (el
+   navegador genera una tabla anónima interna dimensionada por contenido), y se
+   anulan los anchos por columna en % que ya no aplican. Así no se pierde ningún
+   dato: se ve todo desplazando en horizontal.
+   ponytail: una regla global en vez de envolver 16 tablas en 12 archivos. El
+   coste es que el dropdown de la columna "opciones" se recorta en el borde del
+   scroll; si eso molesta, envolver esa tabla en un div y sacar el dropdown con
+   position: fixed. */
+@media screen and (max-width: 991px) {
+  // `.tabla-cards` se excluye: esas se maquetan como tarjetas en su componente.
+  .panel-page table:not(.tabla-cards) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    // Barra visible, para que se note que hay más columnas a la derecha.
+    &::-webkit-scrollbar { height: 8px; }
+    &::-webkit-scrollbar-thumb {
+      border-radius: 4px;
+      background-color: rgba($color: $primary, $alpha: 0.6);
+    }
+
+    th, td {
+      width: auto !important;
+      white-space: nowrap;
+    }
+
+    // Columnas de texto largo: siguen ajustando línea para no hacer la tabla
+    // absurdamente ancha.
+    .titulo, .nombre, .empresa, .elemento, .accion, .proveedor,
+    .categorias-producto, .endpoint-cell {
+      white-space: normal;
+      min-width: 180px;
+    }
+  }
+}

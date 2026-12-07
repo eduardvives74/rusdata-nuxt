@@ -1,0 +1,130 @@
+@use 'variables' as *;
+
+button, .btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem 2rem;
+  border: 0;
+  border-bottom: 2px solid $secondary;
+  background-color: $primary;
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.4s;
+  &:hover,
+  &:focus {
+    box-shadow: inset 0 -3.25em 0 0 $secondary;
+  }
+
+  &:disabled {
+    background: white;
+    background-color: rgba($color: $primary, $alpha: 0.5);
+    &:hover {
+      background-color: rgba($color: $primary, $alpha: 0.8);
+    }
+  }
+
+  &.btn-danger {
+    background-color: red;
+  }
+  
+  &.btn-whatsapp {
+    background-color: #25D366;
+    border-bottom: 2px solid #008230;
+    font-size: 14px;
+    &:hover,
+    &:focus {
+      box-shadow: inset 0 -3.25em 0 0 #008230;
+    }
+  }
+
+  &.agregar-carrito {
+    position: relative;
+    flex-direction: column;
+    gap: 0;
+    height: 36px;
+    overflow: hidden;
+    span, i {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      transition: all 0.4s;
+    }
+    i {
+      top: 100%;
+      transition: all 0.4s;
+    }
+    &:hover {
+      span, i {
+        transform: translateY(-100%);
+      }
+    }
+  }
+}
+
+.btn-alt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem 2rem;
+  border: 2px solid $primary;
+  background-color: white;
+  font-weight: 700;
+  color: $primary;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.4s;
+  &:hover,
+  &:focus {
+    color: white;
+    box-shadow: inset 0 -3.25em 0 0 $primary;
+  }
+
+  &:disabled {
+    background: white;
+    background-color: #f4f4f4;
+    &:hover {
+      background-color: #f4f4f4;
+    }
+  }
+}
+
+.btn-transparent {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem 2rem;
+  border: 2px solid transparent;
+  background-color: white;
+  font-weight: 700;
+  color: $primary;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.4s;
+  &:hover,
+  &:focus {
+    color: white;
+    box-shadow: inset 0 -3.25em 0 0 #e6e6e6;
+  }
+
+  &:disabled {
+    background: white;
+    background-color: #e6e6e6;
+    &:hover {
+      background-color: #e6e6e6;
+    }
+  }
+}

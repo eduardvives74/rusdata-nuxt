@@ -1,0 +1,30 @@
+name: rusdata-nuxt
+
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:3010:3000"
+    environment:
+      ENVMODE: development
+      RUSDATA_DEMO: "true"
+      BASE_URL: http://localhost:3010
+      MONGODBURL: mongodb://mongo:27017
+      MONGODDATABASE: rusdata
+      NUXT_SESSION_PASSWORD: ${RUSDATA_SESSION_PASSWORD:-rusdata-local-demo-session-not-for-production}
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  mongo:
+    build: ./mongo-init
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.getSiblingDB('rusdata').producto.countDocuments({}) > 0 ? 0 : 1)", "mongodb://127.0.0.1:27017/admin"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  mongo_data:

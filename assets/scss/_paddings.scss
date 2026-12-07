@@ -1,0 +1,109 @@
+@for $value from 0 through 5 {
+  .p-#{$value} {
+    padding: #{$value}rem !important;
+  }
+  .px-#{$value} {
+    padding-left: #{$value}rem !important;
+    padding-right: #{$value}rem !important;
+  }
+  .py-#{$value} {
+    padding-top: #{$value}rem !important;
+    padding-bottom: #{$value}rem !important;
+  }
+  .pl-#{$value} {
+    padding-left: #{$value}rem !important;
+  }
+  .pr-#{$value} {
+    padding-right: #{$value}rem !important;
+  }
+  .pt-#{$value} {
+    padding-top: #{$value}rem !important;
+  }
+  .pb-#{$value} {
+    padding-bottom: #{$value}rem !important;
+  }
+}
+
+@media screen and (min-width: 1366px) {
+  @for $value from 0 through 5 {
+    .p-#{$value}-lg {
+      padding: #{$value}rem !important;
+    }
+    .px-#{$value}-lg {
+      padding-left: #{$value}rem !important;
+      padding-right: #{$value}rem !important;
+    }
+    .py-#{$value}-lg {
+      padding-top: #{$value}rem !important;
+      padding-bottom: #{$value}rem !important;
+    }
+    .pl-#{$value}-lg {
+      padding-left: #{$value}rem !important;
+    }
+    .pr-#{$value}-lg {
+      padding-right: #{$value}rem !important;
+    }
+    .pt-#{$value}-lg {
+      padding-top: #{$value}rem !important;
+    }
+    .pb-#{$value}-lg {
+      padding-bottom: #{$value}rem !important;
+    }
+  }
+}
+
+@media screen and (min-width: 991px) {
+  @for $value from 0 through 5 {
+    .p-#{$value}-md {
+      padding: #{$value}rem !important;
+    }
+    .px-#{$value}-md {
+      padding-left: #{$value}rem !important;
+      padding-right: #{$value}rem !important;
+    }
+    .py-#{$value}-md {
+      padding-top: #{$value}rem !important;
+      padding-bottom: #{$value}rem !important;
+    }
+    .pl-#{$value}-md {
+      padding-left: #{$value}rem !important;
+    }
+    .pr-#{$value}-md {
+      padding-right: #{$value}rem !important;
+    }
+    .pt-#{$value}-md {
+      padding-top: #{$value}rem !important;
+    }
+    .pb-#{$value}-md {
+      padding-bottom: #{$value}rem !important;
+    }
+  }
+}
+
+@media screen and (max-width: 767px) {
+  @for $value from 0 through 5 {
+    .p-#{$value}-sm {
+      padding: #{$value}rem !important;
+    }
+    .px-#{$value}-sm {
+      padding-left: #{$value}rem !important;
+      padding-right: #{$value}rem !important;
+    }
+    .py-#{$value}-sm {
+      padding-top: #{$value}rem !important;
+      padding-bottom: #{$value}rem !important;
+    }
+    .pl-#{$value}-sm {
+      padding-left: #{$value}rem !important;
+    }
+    .pr-#{$value}-sm {
+      padding-right: #{$value}rem !important;
+    }
+    .pt-#{$value}-sm {
+      padding-top: #{$value}rem !important;
+    }
+    .pb-#{$value}-sm {
+      padding-bottom: #{$value}rem !important;
+    }
+  }
+}

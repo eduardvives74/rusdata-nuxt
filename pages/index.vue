@@ -1,0 +1,67 @@
+<template>
+  <main id="contenido" class="rus-home">
+    <section class="rus-hero">
+      <div class="rus-wrap rus-hero__inner">
+        <div class="rus-hero__copy">
+          <p class="rus-hero__label">Proveedor global de productos TI</p>
+          <h1>Tecnología para<br class="rus-break" /> hacer más.</h1>
+          <p>Equipos, suministros y soluciones TI para que tu empresa siga avanzando.</p>
+          <div class="rus-hero__actions">
+            <NuxtLink to="/tienda" class="rus-action rus-action--light">
+              Explorar catálogo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </NuxtLink>
+            <NuxtLink to="/ventas-corporativas" class="rus-action rus-action--ghost">Ventas corporativas</NuxtLink>
+          </div>
+        </div>
+        <div class="rus-hero__visual" aria-hidden="true">
+          <span class="rus-hero__ring"></span>
+          <img src="/img/rusdata/hero-impresora.png" alt="" fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <section class="rus-wrap rus-services" aria-label="Accesos directos">
+      <NuxtLink v-for="service in services" :key="service.to" :to="service.to" class="rus-service">
+        <span class="rus-service__icon"><i :class="service.icon" aria-hidden="true"></i></span>
+        <span class="rus-service__copy">
+          <strong>{{ service.title }}</strong>
+          <span>{{ service.description }}</span>
+        </span>
+        <i class="fa-solid fa-arrow-up-right-from-square rus-service__arrow" aria-hidden="true"></i>
+      </NuxtLink>
+    </section>
+
+    <section class="rus-wrap rus-featured" aria-labelledby="productos-destacados">
+      <div class="rus-section-heading">
+        <div>
+          <h2 id="productos-destacados">Productos destacados</h2>
+          <p v-if="demo">Selección de muestra con precios referenciales.</p>
+        </div>
+        <NuxtLink to="/tienda" class="rus-text-link">Ver todo el catálogo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></NuxtLink>
+      </div>
+      <div v-if="data?.productos?.length" class="rus-product-grid">
+        <WebTarjetaProducto v-for="producto in data.productos" :key="producto._id" :producto="producto" />
+      </div>
+      <p v-else>El catálogo se está actualizando. Puedes volver a consultarlo en la tienda.</p>
+    </section>
+  </main>
+</template>
+
+<script lang="ts" setup>
+const demo = useRuntimeConfig().public.demo;
+const { data } = await useFetch<{ productos: { _id: string }[] }>('/api/productos', {
+  query: { pagina: 1, porPagina: 4 },
+});
+
+const services = [
+  { to: '/tienda', title: 'Catálogo de productos', description: 'Encuentra equipos y suministros.', icon: 'fa-solid fa-layer-group' },
+  { to: '/nosotros', title: 'Nuestra empresa', description: 'Conoce a Rusdata.', icon: 'fa-regular fa-building' },
+  { to: '/ventas-corporativas', title: 'Ventas corporativas', description: 'Consulta por compras para tu empresa.', icon: 'fa-solid fa-briefcase' },
+  { to: '/preguntas-frecuentes', title: 'Centro de ayuda', description: 'Resuelve dudas sobre tus pedidos.', icon: 'fa-regular fa-circle-question' },
+];
+
+useSeoMeta({
+  title: 'Rusdata | Proveedor global de productos TI',
+  description: 'Explora equipos, suministros de impresión y soluciones TI para tu empresa.',
+});
+</script>

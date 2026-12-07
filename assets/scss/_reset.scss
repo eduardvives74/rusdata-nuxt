@@ -1,0 +1,83 @@
+@use 'variables' as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, div, span, applet, object, iframe, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  font-family: $textos;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $titulos
+}
+
+h1 {
+  font-size: 36px;
+  @media screen and (max-width: 991px) {
+    font-size: 36px;
+  }
+  @media screen and (max-width: 767px) {
+    font-size: 28px;
+  }
+}
+
+h2 {
+  font-size: 1.5rem;
+  @media screen and (max-width: 991px) {
+    font-size: 1.3rem;
+  }
+  @media screen and (max-width: 767px) {
+    font-size: 1.1rem;
+  }
+}
+
+table {
+  width: 100%;
+  border: 2px solid rgba($color: $primary, $alpha: 0.8);
+  border-radius: 8px;
+  border-collapse: collapse;
+
+  thead {
+    background-color: rgba($color: $primary, $alpha: 0.8);
+    color: white;
+  }
+  tr, td {
+    border: 2px solid rgba($color: $primary, $alpha: 0.8);
+  }
+  td {
+    padding: 0.75rem
+  }
+  th {
+    padding: 0.25rem 0.75rem
+  }
+}
+
+a {
+  cursor: pointer;
+  transition: all 0.4s;
+}
+
+hr {
+  border-color: rgba($color: #000000, $alpha: 0.1)
+}
+
+ul {
+  padding-left: 1.25rem;
+  li {
+    margin-bottom: 0.5rem
+  }
+}

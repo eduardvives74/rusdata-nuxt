@@ -1,0 +1,91 @@
+.slide-right-enter-active {
+  transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.slide-right-leave-active {
+  transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.slide-right-enter,
+.slide-right-leave-active,
+.slide-right-enter-from,
+.slide-right-leave-to {
+  transform: translate3d(100%, 0, 0);
+}
+
+.slide-fade-enter-active {
+  transition: all 0.8s ease;
+}
+.slide-fade-leave-active {
+  transition: all 0.8s ease;
+}
+.slide-fade-enter,
+.slide-fade-leave-active,
+.slide-fade-enter-from,
+.slide-fade-leave-to {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.slide-fade-top-enter-active {
+  transition: all 0.8s ease;
+  z-index: 1;
+}
+.slide-fade-top-leave-active {
+  transition: all 0.8s ease;
+  z-index: 1;
+}
+.slide-fade-top-enter,
+.slide-fade-top-leave-active,
+.slide-fade-top-enter-from,
+.slide-fade-top-leave-to {
+  transform: translateY(-100%);
+  opacity: 0;
+  z-index: -10;
+}
+
+
+.fade-in-enter-active {
+  transition: all 0.8s ease;
+}
+.fade-in-leave-active {
+  position: absolute;
+  transition: all 0.8s ease;
+}
+.fade-in-enter,
+.fade-in-leave-active,
+.fade-in-enter-from,
+.fade-in-leave-to {
+  opacity: 0;
+}
+
+.fade-in-fast-enter-active {
+  transition: all 0.3s ease;
+}
+.fade-in-fast-leave-active {
+  position: absolute;
+  transition: all 0.3s ease;
+}
+.fade-in-fast-enter,
+.fade-in-fast-leave-active,
+.fade-in-fast-enter-from,
+.fade-in-fast-leave-to {
+  opacity: 0;
+}
+
+.up-hover {
+  transition: all 0.5s;
+  &:hover {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes zoomin {
+  0% {
+    background-size: 120% 100%;
+  }
+  100% {
+    background-size: 150% 150%;
+  }
+  0% {
+    background-size: 120% 100%;
+  }
+}

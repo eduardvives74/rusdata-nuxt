@@ -1,0 +1,109 @@
+@for $value from 0 through 5 {
+  .m-#{$value} {
+    margin: #{$value}rem !important;
+  }
+  .mx-#{$value} {
+    margin-left: #{$value}rem !important;
+    margin-right: #{$value}rem !important;
+  }
+  .my-#{$value} {
+    margin-top: #{$value}rem !important;
+    margin-bottom: #{$value}rem !important;
+  }
+  .ml-#{$value} {
+    margin-left: #{$value}rem !important;
+  }
+  .mr-#{$value} {
+    margin-right: #{$value}rem !important;
+  }
+  .mt-#{$value} {
+    margin-top: #{$value}rem !important;
+  }
+  .mb-#{$value} {
+    margin-bottom: #{$value}rem !important;
+  }
+}
+
+@media screen and (min-width: 1366px) {
+  @for $value from 0 through 5 {
+    .m-#{$value}-lg {
+      margin: #{$value}rem !important;
+    }
+    .mx-#{$value}-lg {
+      margin-left: #{$value}rem !important;
+      margin-right: #{$value}rem !important;
+    }
+    .my-#{$value}-lg {
+      margin-top: #{$value}rem !important;
+      margin-bottom: #{$value}rem !important;
+    }
+    .ml-#{$value}-lg {
+      margin-left: #{$value}rem !important;
+    }
+    .mr-#{$value}-lg {
+      margin-right: #{$value}rem !important;
+    }
+    .mt-#{$value}-lg {
+      margin-top: #{$value}rem !important;
+    }
+    .mb-#{$value}-lg {
+      margin-bottom: #{$value}rem !important;
+    }
+  }  
+}
+
+@media screen and (min-width: 768px) {
+  @for $value from 0 through 5 {
+    .m-#{$value}-md {
+      margin: #{$value}rem !important;
+    }
+    .mx-#{$value}-md {
+      margin-left: #{$value}rem !important;
+      margin-right: #{$value}rem !important;
+    }
+    .my-#{$value}-md {
+      margin-top: #{$value}rem !important;
+      margin-bottom: #{$value}rem !important;
+    }
+    .ml-#{$value}-md {
+      margin-left: #{$value}rem !important;
+    }
+    .mr-#{$value}-md {
+      margin-right: #{$value}rem !important;
+    }
+    .mt-#{$value}-md {
+      margin-top: #{$value}rem !important;
+    }
+    .mb-#{$value}-md {
+      margin-bottom: #{$value}rem !important;
+    }
+  }  
+}
+
+@media screen and (max-width: 767mx) {
+  @for $value from 0 through 5 {
+    .m-#{$value}-sm {
+      margin: #{$value}rem !important;
+    }
+    .mx-#{$value}-sm {
+      margin-left: #{$value}rem !important;
+      margin-right: #{$value}rem !important;
+    }
+    .my-#{$value}-sm {
+      margin-top: #{$value}rem !important;
+      margin-bottom: #{$value}rem !important;
+    }
+    .ml-#{$value}-sm {
+      margin-left: #{$value}rem !important;
+    }
+    .mr-#{$value}-sm {
+      margin-right: #{$value}rem !important;
+    }
+    .mt-#{$value}-sm {
+      margin-top: #{$value}rem !important;
+    }
+    .mb-#{$value}-sm {
+      margin-bottom: #{$value}rem !important;
+    }
+  }  
+}
