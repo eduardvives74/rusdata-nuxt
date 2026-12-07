@@ -4,10 +4,7 @@
       <NuxtLink to="/" class="rus-header__brand" aria-label="Rusdata, inicio">
         <img src="/logo-rusdata.png" width="250" height="81" alt="Rusdata" />
       </NuxtLink>
-      <div class="rus-header__location">
-        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-        <span>Lima, Perú</span>
-      </div>
+      <WebHeaderLocation class="rus-header__location" />
       <div class="rus-header__search">
         <WebHeaderBusqueda />
       </div>
@@ -55,15 +52,6 @@ const modoCatalogo = useState('modoCatalogo');
   height: auto;
   filter: grayscale(1) invert(1) brightness(2.65);
 }
-.rus-header__location {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #e8f0fc;
-  font-size: .85rem;
-  font-weight: 600;
-}
-.rus-header__location i { color: #a6d7f6; }
 .rus-header__tools { display: flex; align-items: center; justify-content: end; gap: 4px; }
 .rus-header__tools > :deep(.btn-alt) {
   display: grid;
@@ -112,16 +100,20 @@ const modoCatalogo = useState('modoCatalogo');
   color: var(--rus-ink);
 }
 @media (max-width: 930px) {
-  .rus-header__main { grid-template-columns: 140px minmax(0, 1fr) auto; gap: 16px; }
-  .rus-header__location { display: none; }
+  .rus-header__main { grid-template-columns: 128px minmax(78px, max-content) minmax(0, 1fr) auto; gap: 12px; }
+  .rus-header__location { max-width: 120px; }
 }
 @media (max-width: 600px) {
   .rus-header__main {
-    grid-template-columns: 130px minmax(0, 1fr);
+    grid-template-columns: clamp(85px, 28vw, 114px) minmax(0, 1fr) auto;
     gap: 6px;
     padding-block: 7px 10px;
   }
-  .rus-header__search { grid-column: 1 / -1; grid-row: 2; }
-  .rus-header__tools { grid-column: 2; grid-row: 1; }
+  .rus-header__brand { grid-column: 1 / 3; grid-row: 1; max-width: 130px; }
+  .rus-header__location { grid-column: 1; grid-row: 2; }
+  .rus-header__search { grid-column: 2 / -1; grid-row: 2; }
+  .rus-header__tools { grid-column: 3; grid-row: 1; }
+  .rus-header__search :deep(input) { padding-right: 42px; }
+  .rus-header__search :deep(.input button span) { display: none; }
 }
 </style>
