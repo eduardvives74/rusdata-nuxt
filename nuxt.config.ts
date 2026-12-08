@@ -62,7 +62,7 @@ export default defineNuxtConfig({
     mongoDb: process.env.MONGODDATABASE,
     encryptionKey: process.env.ENCRYPTION_KEY,
     sessionPassword: process.env.NUXT_SESSION_PASSWORD,
-    rucKey: process.env.CONSULTA_RUC,
+    rucKey: process.env.CONSULTA_RUC || '',
     SMTP_HOST: process.env.SMTP_HOST,
     SMTP_PORT: process.env.SMTP_PORT,
     SMTP_SECURE: process.env.SMTP_SECURE,
