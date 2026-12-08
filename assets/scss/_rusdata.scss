@@ -157,10 +157,10 @@
   background: #fff;
   color: var(--rus-ink);
   text-decoration: none;
-  transition: border-color 180ms ease;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease,
+    transform 220ms ease, box-shadow 220ms ease;
 }
 
-.rus-service:hover { border-color: #858b94; }
 .rus-service__title {
   font-family: "Arial Narrow", "Instrument Sans", Arial, sans-serif;
   font-size: 1rem;
@@ -174,22 +174,32 @@
   color: var(--rus-muted);
   font-size: .89rem;
   line-height: 1.5;
+  transition: color 220ms ease;
 }
 .rus-service__action {
   margin-top: auto;
   color: #2257a8;
   font-size: .87rem;
   font-weight: 700;
+  transition: color 220ms ease;
 }
-.rus-service:hover .rus-service__action,
 .rus-service:focus-visible .rus-service__action { text-decoration: underline; }
-.rus-service--contact {
-  border-color: #4b4c8f;
-  background: #4b4c8f;
-  color: #fff;
+
+@media (hover: hover) {
+  .rus-service:hover {
+    border-color: #4b4c8f;
+    background: #4b4c8f;
+    color: #fff;
+    box-shadow: 0 7px 16px #35366d24;
+  }
+  .rus-service:hover p,
+  .rus-service:hover .rus-service__action { color: #fff; }
+  .rus-service:hover .rus-service__action { text-decoration: underline; }
 }
-.rus-service--contact:hover { border-color: #292b63; }
-.rus-service--contact p, .rus-service--contact .rus-service__action { color: #fff; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rus-service:hover { transform: translateY(-4px); }
+}
 
 @media (max-width: 1050px) {
   .rus-services { grid-template-columns: repeat(3, minmax(0, 1fr)); }

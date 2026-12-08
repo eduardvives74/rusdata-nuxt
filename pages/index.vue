@@ -26,7 +26,6 @@
         :key="service.to"
         :to="service.to"
         class="rus-service"
-        :class="{ 'rus-service--contact': service.highlight }"
       >
         <h2 class="rus-service__title">{{ service.title }}</h2>
         <p>{{ service.description }}</p>
@@ -60,7 +59,7 @@ const services = [
   { to: '/tienda', title: 'Catálogo', description: 'Explora equipos y suministros, consulta precios y encuentra productos por marca o categoría.', action: 'Acceder' },
   { to: '/nosotros', title: 'Nuestra empresa', description: 'Conoce a Rusdata y las soluciones tecnológicas que ofrecemos a las empresas.', action: 'Acceder' },
   { to: '/preguntas-frecuentes', title: 'Servicio', description: 'Resuelve tus dudas sobre productos, cotizaciones y pedidos.', action: 'Acceder' },
-  { to: '/ventas-corporativas', title: 'Contáctanos', description: 'Cuéntanos qué necesita tu empresa para que podamos ayudarte con tu compra o cotización.', action: 'Contactar a ventas', highlight: true },
+  { to: '/ventas-corporativas', title: 'Contáctanos', description: 'Cuéntanos qué necesita tu empresa para que podamos ayudarte con tu compra o cotización.', action: 'Contactar a ventas' },
   { to: '/mi-cuenta', title: 'Clientes', description: 'Entra a tu cuenta para consultar tus pedidos y ver tus listas de productos.', action: 'Ir a mi cuenta' },
 ];
 
