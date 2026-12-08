@@ -103,10 +103,7 @@ export default defineNuxtConfig({
   },
   sitemap: {
     enabled: !isApp && !isDemo,
-    urls: async () => {
-      const { productos } = await $fetch<{ productos: { slug: string }[] }>('/api/productos');
-      return productos.map(({ slug }) => '/producto/' + slug);
-    },
+    sources: ['/__sitemap__/productos'],
   },
 
   devServer: { host: '0.0.0.0', port: 3000 },
