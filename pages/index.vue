@@ -21,13 +21,16 @@
     </section>
 
     <section class="rus-wrap rus-services" aria-label="Accesos directos">
-      <NuxtLink v-for="service in services" :key="service.to" :to="service.to" class="rus-service">
-        <span class="rus-service__icon"><i :class="service.icon" aria-hidden="true"></i></span>
-        <span class="rus-service__copy">
-          <strong>{{ service.title }}</strong>
-          <span>{{ service.description }}</span>
-        </span>
-        <i class="fa-solid fa-arrow-up-right-from-square rus-service__arrow" aria-hidden="true"></i>
+      <NuxtLink
+        v-for="service in services"
+        :key="service.to"
+        :to="service.to"
+        class="rus-service"
+        :class="{ 'rus-service--contact': service.highlight }"
+      >
+        <h2 class="rus-service__title">{{ service.title }}</h2>
+        <p>{{ service.description }}</p>
+        <span class="rus-service__action">{{ service.action }}</span>
       </NuxtLink>
     </section>
 
@@ -54,10 +57,11 @@ const { data } = await useFetch<{ productos: { _id: string }[] }>('/api/producto
 });
 
 const services = [
-  { to: '/tienda', title: 'Catálogo de productos', description: 'Encuentra equipos y suministros.', icon: 'fa-solid fa-layer-group' },
-  { to: '/nosotros', title: 'Nuestra empresa', description: 'Conoce a Rusdata.', icon: 'fa-regular fa-building' },
-  { to: '/ventas-corporativas', title: 'Ventas corporativas', description: 'Consulta por compras para tu empresa.', icon: 'fa-solid fa-briefcase' },
-  { to: '/preguntas-frecuentes', title: 'Centro de ayuda', description: 'Resuelve dudas sobre tus pedidos.', icon: 'fa-regular fa-circle-question' },
+  { to: '/tienda', title: 'Catálogo', description: 'Explora equipos y suministros, consulta precios y encuentra productos por marca o categoría.', action: 'Acceder' },
+  { to: '/nosotros', title: 'Nuestra empresa', description: 'Conoce a Rusdata y las soluciones tecnológicas que ofrecemos a las empresas.', action: 'Acceder' },
+  { to: '/preguntas-frecuentes', title: 'Servicio', description: 'Resuelve tus dudas sobre productos, cotizaciones y pedidos.', action: 'Acceder' },
+  { to: '/ventas-corporativas', title: 'Contáctanos', description: 'Cuéntanos qué necesita tu empresa para que podamos ayudarte con tu compra o cotización.', action: 'Contactar a ventas', highlight: true },
+  { to: '/mi-cuenta', title: 'Clientes', description: 'Entra a tu cuenta para consultar tus pedidos y ver tus listas de productos.', action: 'Ir a mi cuenta' },
 ];
 
 useSeoMeta({
