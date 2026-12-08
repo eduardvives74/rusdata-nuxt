@@ -39,7 +39,7 @@
 
 .rus-hero__inner {
   width: min(100% - 6rem, 1180px);
-  min-height: clamp(329px, 24vw, 385px);
+  min-height: clamp(410px, 33vw, 500px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, .93fr);
   align-items: center;
@@ -113,7 +113,7 @@
 .rus-hero__ring {
   position: absolute;
   z-index: -1;
-  width: min(77%, 345px);
+  width: min(77%, 390px);
   aspect-ratio: 1;
   border: 1px solid #c2e7ff35;
   border-radius: 50%;
@@ -125,9 +125,9 @@
 
 .rus-hero__visual img {
   display: block;
-  width: min(69%, 329px);
+  width: min(69%, 376px);
   height: auto;
-  max-height: 295px;
+  max-height: 348px;
   object-fit: contain;
   filter: drop-shadow(11px 18px 17px #0c234693);
   animation: rus-hero-enter 600ms ease-out both;
@@ -229,19 +229,19 @@
 
 @media (max-width: 960px) {
   :root { --rus-wrap: min(100% - 2.5rem, 1380px); }
-  .rus-hero__inner { width: var(--rus-wrap); min-height: 320px; }
+  .rus-hero__inner { width: var(--rus-wrap); min-height: 390px; }
 }
 
 @media (max-width: 640px) {
   :root { --rus-wrap: calc(100% - 2rem); }
   .rus-hero__inner { grid-template-columns: 1fr; }
-  .rus-hero__copy { padding: 28px 0 0; }
+  .rus-hero__copy { padding: 40px 0 0; }
   .rus-hero h1 { margin: 11px 0; font-size: clamp(2.3rem, 10vw, 3.4rem); }
   .rus-hero__actions { margin-top: 23px; gap: 8px; }
   .rus-action { padding-inline: 12px; font-size: .83rem; }
-  .rus-hero__visual { min-height: 207px; }
-  .rus-hero__visual img { width: auto; max-width: 56%; max-height: 170px; }
-  .rus-hero__visual::before, .rus-hero__visual::after, .rus-hero__ring { width: min(60%, 205px); }
+  .rus-hero__visual { min-height: 256px; }
+  .rus-hero__visual img { width: auto; max-width: 63%; max-height: 205px; }
+  .rus-hero__visual::before, .rus-hero__visual::after, .rus-hero__ring { width: min(69%, 235px); }
   .rus-services { padding-top: 22px; }
   .rus-service { min-height: 0; gap: 10px; padding: 13px; }
   .rus-service__title { font-size: .9rem; }
