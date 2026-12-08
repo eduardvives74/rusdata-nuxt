@@ -18,4 +18,10 @@ docker compose stop
 
 ## Configuración
 
-`.env.example` documenta las variables de una instalación independiente. Para configurar los canales de atención real, proporciona `RUSDATA_SALES_EMAIL` y `RUSDATA_SALES_WHATSAPP` con los datos autorizados de Rusdata. La vista local de Compose usa su propia configuración de demostración. La publicación del repositorio no inicia un despliegue.
+`.env.example` documenta las variables de una instalación independiente. Para configurar los canales de atención real, proporciona `RUSDATA_SALES_EMAIL` y `RUSDATA_SALES_WHATSAPP` con los datos autorizados de Rusdata. La vista local de Compose usa su propia configuración de demostración.
+
+## Despliegue en producción
+
+El servidor comprueba `main` en GitHub cada minuto entre despliegues. Al detectar un commit nuevo, compila Nuxt en un directorio temporal y publica `.output` en `/var/www/rusdata.com.pe`. PM2 ejecuta el servidor de Nuxt en el puerto local `3010` y vuelve a la versión anterior si falla la comprobación de la portada o de la API del catálogo.
+
+Las imágenes subidas permanecen en `/var/www/rusdata.com.pe/public/uploads`. MongoDB guarda los datos en `/var/lib/rusdata-mongo`, fuera del directorio de despliegue.
