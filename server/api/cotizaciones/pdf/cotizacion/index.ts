@@ -1,5 +1,6 @@
 import PDFDocument from "pdfkit";
 import { Buffer } from "buffer";
+import { renderCabeceraRusdata } from "~~/server/utils/cabecera-rusdata-pdf";
 import { numeroATexto, cleanText, fitTextInBox, renderProductosPaginado } from "~~/server/utils/functions";
 import { rutaImagen } from "~~/server/utils/rotulo-guia";
 
@@ -49,34 +50,7 @@ export async function crearCotizacion(data: any) {
       // Function to add page template
       const addPageTemplate = () => {
         // Header
-        doc.image("public/logo-rusdata.png", 30, 15, { width: 300 });
-
-        // Company Info
-        doc
-          .fillColor("#000")
-          .font("Arial")
-          .fontSize(6)
-          .text("Rusdata", 30, 70, { width: 200, align: "center" })
-          .text("", 30, 78, {
-            width: 200,
-            align: "center",
-          });
-
-        // Contact Icons & Info
-        doc.image("public/img/iconos/email.png", 60, 86, { width: 6 });
-        doc.font("Arial").fontSize(6).text("", 70, 86);
-
-        doc.image("public/img/iconos/web.png", 148, 86, { width: 6 });
-        doc.text("", 158, 86);
-
-        doc.image("public/img/iconos/whatsapp.png", 60, 94, { width: 6 });
-        doc.text("", 70, 94);
-
-        doc.image("public/img/iconos/facebook.png", 110, 94, { width: 6 });
-        doc.text("Rusdata", 120, 94);
-
-        doc.image("public/img/iconos/instagram.png", 148, 94, { width: 6 });
-        doc.text("", 158, 94);
+        renderCabeceraRusdata(doc, 15);
 
         // RUC Box
         doc.rect(380, 15, 200, 72).strokeColor("#cccccc").stroke();

@@ -1,5 +1,6 @@
 import PDFDocument from "pdfkit";
 import { Buffer } from "buffer";
+import { renderCabeceraRusdata } from "~~/server/utils/cabecera-rusdata-pdf";
 import {
   numeroATexto,
   fechaDDMMYYYY,
@@ -33,33 +34,7 @@ export async function crearOrdenDeCompra(data: any) {
       // Function to add page template
       const addPageTemplate = () => {
         // Header
-        doc.image("public/logo-rusdata.png", 30, 30, { width: 340 });
-
-        // Company Info
-        doc
-          .font("Arial")
-          .fontSize(6)
-          .text("Rusdata", 30, 90, { width: 200, align: "center" })
-          .text("", 30, 98, {
-            width: 200,
-            align: "center",
-          });
-
-        // Contact Icons & Info
-        doc.image("public/img/iconos/email.png", 60, 106, { width: 6 });
-        doc.font("Arial").fontSize(6).text("", 70, 106);
-
-        doc.image("public/img/iconos/web.png", 148, 106, { width: 6 });
-        doc.text("", 158, 106);
-
-        doc.image("public/img/iconos/whatsapp.png", 60, 114, { width: 6 });
-        doc.text("", 70, 114);
-
-        doc.image("public/img/iconos/facebook.png", 110, 114, { width: 6 });
-        doc.text("Rusdata", 120, 114);
-
-        doc.image("public/img/iconos/instagram.png", 148, 114, { width: 6 });
-        doc.text("", 158, 114);
+        renderCabeceraRusdata(doc, 30);
 
         // RUC Box
         doc.rect(380, 30, 200, 110).strokeColor("#cccccc").stroke();
